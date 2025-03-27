@@ -1,0 +1,1 @@
+© 2025 Schreibabenteuer DemusOpalium | Released under the MIT License | [GitHub Repository](https://github.com/dein-repo) | Letztes Update: März 2025
