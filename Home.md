@@ -1,139 +1,264 @@
-Schreibabenteuer DemusOpalium Wiki
+Schreibabenteuer DemusOpalium
 
-Dieses Wiki dokumentiert das Konzept, die Features, Implementierungsdetails, Bugfixes und zukünftigen Erweiterungen von Schreibabenteuer DemusOpalium – einem interaktiven Schreibspiel, das Kreativität und Tippgeschwindigkeit spielerisch fördert. Die Dokumentation richtet sich an Entwickler, Mitwirkende und Interessierte.
-1. Überblick
-Projektbeschreibung
+Erstellt am: 27. März 2025
 
-Schreibabenteuer DemusOpalium ist eine Open‑Source-Webanwendung, die den Spieler in verschiedene Schreibmodi eintauchen lässt – von freiem Schreiben über herausfordernde Copy Challenges bis hin zu spannenden Bosskämpfen im Adventure-Modus. Ziel ist es, den Schreibfluss zu fördern, die Tippgeschwindigkeit zu steigern und gleichzeitig durch Gamification-Elemente wie XP, Wissenspunkte, Achievements und ein Shop‑System für kosmetische Upgrades zu motivieren.
-Zielsetzung
+Projektbeschreibung:
+Schreibabenteuer DemusOpalium ist ein interaktives, webbasiertes Schreibspiel, das Spieler in verschiedene Modi (Freewrite, Hardcore, Kreativ, Adventure, Copy Challenge) eintauchen lässt. Ziel des Projekts ist es, den Schreibfluss zu fördern, die Tippgeschwindigkeit spielerisch zu trainieren und durch ein umfangreiches Belohnungssystem – inklusive XP, Wissenspunkten und freischaltbaren Rewards – zu motivieren. Dabei können Spieler ihr Profil personalisieren, Items im Shop erwerben und ihren Fortschritt über ein lokales Leaderboard verfolgen.
+Inhaltsverzeichnis
 
-    Kreatives Schreiben fördern: Verschiedene Modi (Freewrite, Hardcore, Kreativ, Adventure, Copy Challenge) bieten unterschiedliche Herausforderungen.
+    [Projektüberblick](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#projekt%C3%BCberblick)
 
-    Gamification: Durch XP, Level‑System, Wissenspunkte (ehemals Credits) und Achievements wird der Fortschritt belohnt.
+    [Kernfunktionen](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#kernfunktionen)
 
-    Personalisierung: Spieler können ihr Profil individuell anpassen, Items im Shop erwerben und ihr Inventar verwalten.
+        [Spielmodi](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#spielmodi)
 
-    Open Source & Community: Das Projekt ist quelloffen, sodass Beiträge, Feedback und Erweiterungen von der Community willkommen sind.
+        [Punktesystem & Level-Up](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#punktesystem--level-up)
 
-2. Inhalte & Funktionen
-2.1 Spielmodi
+        [Profil, Shop & Inventar](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#profil-shop--inventar)
 
-    Freewrite: Unbegrenztes, freies Schreiben ohne Strafmechanismen.
+    [Benutzeroberfläche und Design](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#benutzeroberfl%C3%A4che-und-design)
 
-    Hardcore: Inaktivität oder Fehler führen zum Löschen des gesamten Textes.
+        [Themes und Schriftarten](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#themes-und-schriftarten)
 
-    Kreativ: Ein Schreibimpuls-Popup (mit Countdown) inspiriert den kreativen Schreibfluss.
+        [Statusleiste und Steuerungselemente](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#statusleiste-und-steuerungselemente)
 
-    Adventure-Modus: Hier kämpft der Spieler gegen den „Wort-Boss“. Durch das Schreiben (inklusive Hot‑Streak-Boni) wird der Boss Schaden zugefügt. Bei Sieg gibt es Bonus-XP und spezielle Rewards.
+    [Technische Umsetzung](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#technische-umsetzung)
 
-    Copy Challenge: Der Spieler muss einen vorgegebenen Satz exakt nachtippen. Die Punktevergabe basiert auf Genauigkeit, Tippgeschwindigkeit und erreichten Copy Scores.
+        [Code-Struktur & Frontend](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#code-struktur--frontend)
 
-2.2 Profil & Inventar
+        [Satzbibliotheken](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#satzbibliotheken)
 
-    Profilbereich: Anzeige von Spielername, Rang (Bronze, Silber, Gold – basierend auf gesammelten XP) und aktuellen Wissenspunkten.
+        [Session-Management und Timer](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#session-management-und-timer)
 
-    Namensänderung: Direkte Möglichkeit zur Änderung des Profilnamens.
+    [Bugfixes und Code-Optimierungen](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#bugfixes-und-code-optimierungen)
 
-    Inventar: Übersicht der gekauften Items (Profilbilder, „Glücksbringer“ – ehemals Cursoren) und deren Aktivierung im Spiel.
+    [Erweiterungsmöglichkeiten und zukünftige Features](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#erweiterungsm%C3%B6glichkeiten-und-zuk%C3%BCnftige-features)
 
-2.3 Shop & Belohnungssystem
+    [Mehrsprachigkeit](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#mehrsprachigkeit)
 
-    Shop: Spieler können mit ihren Wissenspunkten neue Profilbilder, Glücksbringer und weitere kosmetische Upgrades kaufen.
+    [Dokumentations- und Community-Ressourcen](https://github.com/DemusOpalium/TastaturAbenteuer/wiki/Home/_edit#dokumentations--und-community-ressourcen)
 
-    Belohnungen: Erfolge und Achievements werden dynamisch freigeschaltet (z. B. Bronze, Silber, Gold) und mit animierten Popups angezeigt.
+1. Projektüberblick
 
-    Levelsystem: Mit jedem Level-Up werden Bonus-Wissenspunkte sowie spezielle Rewards freigeschaltet.
+"Schreibabenteuer DemusOpalium" wurde entwickelt, um den kreativen Schreibprozess spielerisch zu fördern. Neben klassischen Schreibübungen (Freewrite) bietet das Spiel herausfordernde Modi wie den Hardcore-Modus (bei Inaktivität wird der Text gelöscht), den Adventure-Modus (Kampf gegen einen „Wort-Boss“ mit dynamischer Schadensberechnung) sowie den Copy Challenge-Modus, in dem exakt vorgegebene Sätze nachgetippt werden müssen.
 
-2.4 Satzbibliotheken & Copy Challenge
+Das Projekt umfasst darüber hinaus:
 
-    Satzbibliotheken: Unterschiedliche Kategorien (Standard, Realschule, Gymnasium, Medizin, Bank, Tierwelt) mit jeweils Sätzen in den Schwierigkeitsgraden Easy, Normal und Hard.
+    Ein Belohnungssystem (XP, Wissenspunkte, Level-Up, Rewards)
 
-    Copy Challenge: Zufällige Auswahl eines Ziel-Satzes aus der Bibliothek, exakte Texteingabe erforderlich. Bei korrekter Eingabe werden Punkte, XP und Copy Achievements vergeben.
+    Ein Profil- und Inventarsystem zur Personalisierung (Profilbilder, Glücksbringer)
 
-2.5 Timer & Session-Management
+    Ein Shop, in dem Items erworben werden können
 
-    Session-Steuerung: Start einer Schreibsession (per Enter-Taste), Timer-Countdown, dynamische Aktualisierung von Wortanzahl, WPM (Wörter pro Minute) und APM (Tastenanschläge pro Minute).
+    Ein Leaderboard zur Anzeige der besten Ergebnisse
 
-    Idle-Warnungen: Visuelle und akustische Hinweise bei zu langer Inaktivität (im Hardcore-Modus führt dies zum Löschen des Textes).
+    Eine Mehrsprachigkeit (Deutsch, Englisch, Kiswahili)
 
-2.6 Boss-Kampfsystem (Adventure-Modus)
+2. Kernfunktionen
+Spielmodi
 
-    Boss-Initialisierung: Ein „Wort-Boss“ mit definierten Lebenspunkten wird gestartet.
+    Freewrite:
+    Ungehindertes, freies Schreiben ohne jegliche Strafen oder Inaktivitätsmaßnahmen.
 
-    Schadensberechnung: Der Schaden basiert auf der geschriebenen Wortlänge, ergänzt durch Hot‑Streak-Boni (zusätzlich durch Bonuswürfel, z. B. rollBonus()).
+    Hardcore:
+    Jede Inaktivität oder Fehler führt zum Löschen des bisherigen Textes – ein Modus für die besonders motivierten Schreiber.
 
-    Belohnung: Bei Boss-Sieg werden zusätzliche XP, Wissenspunkte und spezielle Rewards (z. B. Emoji-Profile) vergeben.
+    Kreativ:
+    Beim Starten der Session wird ein zufälliger Schreibimpuls (Prompt) eingeblendet, der für 10–20 Sekunden erscheint, ohne den Schreibfluss zu blockieren.
 
-3. Technische Details
-3.1 Architektur & Technologie-Stack
+    Adventure:
+    Spieler treten gegen einen „Wort-Boss“ an. Durch das Schreiben (inklusive Hot-Streak-Boni) wird dem Boss Schaden zugefügt. Bei dessen Niederlage erhalten die Spieler Bonus-XP und besondere Rewards.
 
-    Frontend: HTML, CSS und JavaScript (mit responsivem Design, Google Fonts und Animate.css)
+    Copy Challenge:
+    Der Spieler muss einen vorgegebenen Satz exakt nachtippen. Korrekte Eingaben erhöhen den Copy Score und schalten Erfolge (Bronze, Silber, Gold) frei.
 
-    Modularität: Der Code ist in logische Module gegliedert (UI, Logik, Datenhaltung), um Wartbarkeit und Erweiterbarkeit zu gewährleisten.
+Punktesystem & Level-Up
 
-    Lokaler Speicher: Verwendung von Local Storage zur Speicherung von Profilen, Leaderboard-Daten und Inventar.
+    XP & Wissenspunkte:
 
-    Mehrsprachigkeit: Übersetzungsobjekte unterstützen aktuell Deutsch, Englisch und Kiswahili.
+        XP werden durch das Erreichen von Wortzielen und das fehlerfreie Schreiben vergeben.
 
-3.2 Sicherheitsmaßnahmen
+        Wissenspunkte dienen als In-Game-Währung für den Shop.
 
-    Profilvalidierung: Beim Speichern des Benutzerprofils wird eine Checksumme (inkl. Inventardaten) generiert, um Manipulationen zu verhindern.
+    Level-Up:
+    Bei Erreichen bestimmter XP-Schwellen steigen Spieler im Level auf, was zusätzlich zu Bonus-Wissenspunkten und freigeschalteten Rewards (z. B. Emoji-Profile) führt.
 
-    Anti-Cheat: Copy-Paste wird in den Schreibbereichen blockiert, um Schummeln zu vermeiden.
+    Kombinationseffekte:
+    Bonuspunkte werden bei hoher Tippgeschwindigkeit (WPM) und fehlerfreiem Tippen (Combo-Boni) sowie im Adventure-Modus (Hot-Streak und Bonuswürfel) vergeben.
 
-4. Bugfixes & Verbesserungen
-Bekannte und behobene Probleme
+Profil, Shop & Inventar
 
-    Modal-Problem: Das Info-Popup wurde überarbeitet – es erscheint jetzt nur auf Klick und schließt sich zuverlässig.
+    Profil:
+    Zeigt den Spielernamen, den aktuellen Rang (z. B. Bronze, Silber, Gold) sowie die gesammelten Wissenspunkte an.
 
-    Copy Challenge: Probleme beim Reset (gleicher Satz wurde wiederholt) und Start per Enter-Taste wurden behoben, sodass stets ein neuer Satz generiert wird.
+    Namensänderung:
+    Nutzer können ihren Spielernamen über ein Eingabefeld ändern.
 
-    Adventure-Modus: Fehler in der Punktevergabe nach Boss-Sieg wurden korrigiert (XP und Wissenspunkte werden nun korrekt zugewiesen).
+    Shop:
+    Zwei Bereiche – einer für Profilbilder und einer für „Glücksbringer“ (früher Cursoren) – in denen Items gegen Wissenspunkte erworben werden können.
 
-Code-Cleanup
+    Inventar:
+    Gekaufte Items werden im Inventar gespeichert und können jederzeit aktiviert werden.
 
-    Redundante CSS-Deklarationen wurden entfernt und der Code klar strukturiert.
+3. Benutzeroberfläche und Design
+Themes und Schriftarten
 
-    Funktionen für Timer, Session-Management, Shop, Profilverwaltung und die verschiedenen Spielmodi sind modular und gut dokumentiert.
+Die Benutzeroberfläche unterstützt mehrere Themes, die per Dropdown ausgewählt werden können. Verfügbare Themes sind:
 
-5. Erweiterungen & Zukunft
-Zukünftige Features
+    Dark
 
-    Erweiterung der Satzbibliotheken: Mehr Kategorien und zusätzliche Sätze in unterschiedlichen Schwierigkeitsgraden.
+    Light
 
-    Neue Spielmodi: Weitere Modi oder Anpassungen bestehender Modi basierend auf Nutzerfeedback.
+    Vintage
 
-    Backend-Integration: Möglichkeit, Fortschritte, Profile und Leaderboards persistent auf einem Server zu speichern.
+    Neon
 
-    Multilingualer Support: Vollständige Implementierung eines Sprachschalters (DE/EN/SW und weitere Sprachen).
+    Pastel
 
-    Erweiterte Achievements: Zusätzliche Belohnungen, visuelle Animationen und ein erweitertes Ranking-System.
+    Ocean
 
-    Community-Features: Integration von sozialen Funktionen wie Freundeslisten und globalen Leaderboards.
+    Forest
 
-6. Roadmap & Contributing
-Roadmap
+    Sunset
 
-    Kurzfristig: Fertigstellung des mehrsprachigen Systems, Optimierung der UI für mobile Geräte, weitere Bugfixes.
+Zudem können verschiedene Schriftarten gewählt werden (Roboto, Lora, Merriweather, Open Sans, Courier New), um das Layout individuell anzupassen.
+Statusleiste und Steuerungselemente
 
-    Mittelfristig: Einführung neuer Spielmodi, Backend-Anbindung für persistente Daten, erweiterte Achievements.
+    Statusleiste:
+    Zeigt wichtige Informationen wie verbleibende Zeit, Wortanzahl, Zielvorgabe, XP, Level, WPM, APM, Hot-Streak und – im Copy Challenge-Modus – den Copy Score an.
 
-    Langfristig: Ausbau der Community-Funktionen, Integration von Social-Features und eventuell ein globales Ranking.
+    Steuerungselemente:
+    Dropdowns und Buttons zur Auswahl des Modus, der Zeitdauer, des Schwierigkeitsgrades sowie der Kategorie (Standard, Realschule, Gymnasium, Medizin, Bank, Tierwelt, Code/Python). Zudem gibt es Buttons zum Starten, Resetten und für den Aufruf des Schreibimpuls-Popups.
 
-Contributing
+    Modal & Info-Bereich:
+    Ein Info-Button öffnet ein Modal mit Projektübersicht, Spielregeln und Hinweisen (z. B. kein Copy-Paste).
 
-Beiträge und Pull Requests sind willkommen! Bitte befolge die im CONTRIBUTING.md beschriebenen Richtlinien, um sicherzustellen, dass alle Änderungen konsistent und gut dokumentiert sind.
-7. Ressourcen & Dokumentation
+4. Technische Umsetzung
+Code-Struktur & Frontend
 
-    [Repository Link](https://github.com/DemusOpalium/TastaturAbenteuer)
+Der Code gliedert sich in folgende Bereiche:
 
-    [Issues & Bugtracker](https://github.com/DemusOpalium/TastaturAbenteuer/issues)
+    HTML:
+    Enthält die Struktur für Profil, Shop, Inventar, Schreibbereich, Modal, Statusleiste, Steuerungselemente, Leaderboard, Achievements und weitere UI-Komponenten.
 
-    CONTRIBUTING.md
+    CSS:
+    Definiert Basis-Reset, Layouts, Themes, Animationen (z. B. für Würfel-Popups, Hot-Streak-Indikatoren) sowie responsive Design-Anpassungen.
 
-    Weitere Dokumentationen: Detaillierte technische Dokumente, Code-Snippets und API-Beschreibungen befinden sich im /docs-Verzeichnis des Repositories.
+    JavaScript:
+    Verantwortlich für:
 
-8. Abschließende Worte
+        Übersetzungsobjekt und Sprachumschaltung (DE, EN, SW)
+
+        Session-Management (Timer, Wortzählung, Inaktivitätswarnung)
+
+        Verwaltung des Punktesystems, XP- und Level-Berechnung
+
+        Shop-, Profil- und Inventarfunktionen (inklusive Checksumme-Sicherheit)
+
+        Modus-spezifische Logik (Adventure-Modus, Copy Challenge)
+
+        Dynamische UI-Anpassungen (Themes, Schriftarten)
+
+Satzbibliotheken
+
+Die Satzbibliotheken sind modular aufgebaut und unterteilt in Kategorien:
+
+    Standard (mit den Schwierigkeitsgraden: easy, normal, hard)
+
+    Realschule
+
+    Gymnasium
+
+    Medizin
+
+    Bank
+
+    Tierwelt
+
+    Code/Python (als zusätzliche Lernsektion)
+
+Beispiel:
+
+    Standard – easy: Enthält einfache, kurze Sätze wie „Der Vogel singt im Morgenlicht.“
+
+    Standard – hard: Enthält komplexe, poetische Sätze zur Steigerung der Herausforderung.
+
+Session-Management und Timer
+
+    Session-Start:
+    Der Spieler startet eine Session, indem er auf „Spiel vorbereiten“ klickt oder per Enter-Taste den Start signalisiert.
+
+    Timer:
+    Ein JavaScript-Intervall zählt die verbleibende Zeit (basierend auf der Auswahl des Zeitmodus, z. B. 5 Minuten).
+
+    Inaktivitätswarnungen:
+    Wird der Schreibbereich zu lange inaktiv, wird dieser visuell hervorgehoben (Shake-Animation, Farbwechsel) und – im Hardcore-Modus – wird der Text gelöscht.
+
+5. Bugfixes und Code-Optimierungen
+
+Im Laufe der Entwicklung wurden diverse Bugs behoben und Optimierungen vorgenommen:
+
+    Modal-Problem:
+    Doppelte CSS-Deklarationen bezüglich der Display-Eigenschaften wurden bereinigt, sodass das Info-Popup nur bei Bedarf (per Button) sichtbar wird.
+
+    Copy Challenge:
+    Probleme beim Reset (gleicher Satz wurde mehrfach verwendet) wurden durch Zufallsauswahl in der Funktion generateCopySentence() gelöst.
+
+    Profil-Speicherung:
+    Ein Prüfsummen-Mechanismus wurde implementiert, um Manipulationen beim Laden von Profilen zu verhindern.
+
+    Hot-Streak und Bonuswürfel:
+    Die Logik für zusätzliche Boni bei schnellem Tippen wurde optimiert, einschließlich eines animierten Würfel-Popups.
+
+    Code-Cleanup:
+    Redundante CSS- und JavaScript-Elemente wurden entfernt, um die Lesbarkeit und Wartbarkeit zu verbessern.
+
+6. Erweiterungsmöglichkeiten und zukünftige Features
+
+Geplante Erweiterungen und Ideen:
+
+    Erweiterung der Satzbibliotheken:
+    Zusätzliche Kategorien und Schwierigkeitsgrade, um den Copy Challenge-Modus noch abwechslungsreicher zu gestalten.
+
+    Neue Spielmodi:
+    Mögliche Integration weiterer Modi oder Anpassung bestehender Modi basierend auf Nutzerfeedback.
+
+    Backend-Integration:
+    Eine Serveranbindung zur persistenten Speicherung von Profilen, Highscores und Fortschritten.
+
+    Erweiterte Mehrsprachigkeit:
+    Weitere Sprachen hinzufügen, um das Spiel einem internationalen Publikum zugänglich zu machen.
+
+    Optimierung der Performance:
+    Weitere Code-Optimierungen und Ladezeitverbesserungen.
+
+    Soziale Features:
+    Integration von Freundeslisten, Chat- oder Kommentarfunktionen und Online-Leaderboards zur Förderung der Community.
+
+7. Mehrsprachigkeit
+
+Das Spiel unterstützt aktuell drei Sprachen:
+
+    Deutsch (de)
+
+    Englisch (en)
+
+    Swahili (sw)
+
+Die Sprachumschaltung erfolgt über einen fix positionierten Button (oben links) und aktualisiert dynamisch alle Textelemente im Interface. Das Übersetzungsobjekt im JavaScript-Code enthält alle relevanten Schlüssel für die unterschiedlichen Sprachen.
+8. Dokumentations- und Community-Ressourcen
+
+    GitHub Repository:
+    Der gesamte Quellcode ist als Open Source verfügbar. Beiträge (Bugreports, Pull Requests, Feature-Vorschläge) sind ausdrücklich erwünscht.
+
+    Wiki-Struktur:
+    Dieses Dokument dient als Grundlage für das GitHub Wiki und wird fortlaufend um neue Funktionen, Bugfixes und Erweiterungen ergänzt.
+
+    Community-Feedback:
+    Nutzer und Entwickler werden ermutigt, ihre Erfahrungen zu teilen und zur Weiterentwicklung des Projekts beizutragen.
+
+    Changelog:
+    Alle Änderungen werden versioniert und in einem Changelog dokumentiert (z. B. Datum, umgesetzte Features, Bugfixes).
 
 „Schreibabenteuer DemusOpalium“ kombiniert kreatives Schreiben mit interaktiven, spielerischen Elementen – ein Projekt, das sich kontinuierlich weiterentwickelt. Dieses Wiki soll allen Mitwirkenden und Nutzern als lebendige Dokumentation dienen, um den aktuellen Stand des Projekts nachzuvollziehen, Ideen zu teilen und gemeinsam an weiteren Verbesserungen zu arbeiten.
 
